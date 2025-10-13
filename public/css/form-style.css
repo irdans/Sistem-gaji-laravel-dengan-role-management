@@ -1,0 +1,152 @@
+/* 🌟 FORM STYLE GLOBAL UNTUK SISTEM GAJI 🌟 */
+body {
+    background-color: #f8f9fa;
+}
+
+/* Header halaman */
+.page-header {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(30, 60, 114, 0.2);
+}
+.page-header h2 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.8rem;
+}
+
+/* Card form */
+.form-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+/* Label & input */
+.form-label {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+.form-control {
+    border-radius: 10px;
+    border: 2px solid #e0e0e0;
+    padding: 0.8rem 1rem;
+    transition: all 0.3s;
+    font-size: 1rem;
+}
+.form-control:focus {
+    border-color: #2a5298;
+    box-shadow: 0 0 0 0.2rem rgba(42, 82, 152, 0.15);
+}
+
+/* Grup input (Rp, % dsb) */
+.input-group-text {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    border: none;
+    font-weight: 600;
+    border-radius: 10px 0 0 10px;
+}
+.input-group .form-control {
+    border-radius: 0 10px 10px 0;
+}
+
+/* Tombol utama (simpan/update) */
+.btn-save {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.8rem 2.5rem;
+    border-radius: 25px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(17, 153, 142, 0.3);
+}
+.btn-save:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(17, 153, 142, 0.4);
+    color: white;
+}
+
+/* Tombol kembali */
+.btn-back {
+    background: #6c757d;
+    border: none;
+    color: white;
+    font-weight: 600;
+    padding: 0.8rem 2.5rem;
+    border-radius: 25px;
+    transition: all 0.3s;
+}
+.btn-back:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    color: white;
+}
+
+/* Ikon */
+.form-icon {
+    color: #2a5298;
+    font-size: 1.2rem;
+    margin-right: 0.5rem;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .form-card {
+        padding: 1.5rem;
+    }
+    .btn-save, .btn-back {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Tombol Scroll to Top */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: white;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+    z-index: 999;
+}
+
+.scroll-top-btn img {
+    width: 28px;
+    height: 28px;
+    filter: brightness(0) saturate(100%) invert(27%) sepia(85%) saturate(2403%) hue-rotate(202deg) brightness(94%) contrast(97%);
+}
+
+.scroll-top-btn:hover {
+    transform: translateY(-5px);
+    background: #1e3c72;
+}
+
+.scroll-top-btn:hover img {
+    filter: brightness(0) invert(1);
+}
+
+/* Saat tombol muncul */
+.scroll-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+}
+
