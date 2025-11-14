@@ -3,19 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
-
     <title>{{ config('app.name', 'Sistem Manajemen Gaji') }}</title>
-
     <link rel="stylesheet" href="{{ asset('css/form-style.css') }}">
-
-    <!-- Scripts -->
+       <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 
     <style>
-        /* --- Modern Navbar Style --- */
         .navbar {
             background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%) !important;
             box-shadow: 0 2px 15px rgba(0,0,0,0.1);
@@ -44,7 +38,6 @@
             filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
         }
 
-        /* Center Navigation */
         .navbar-nav-center {
             position: absolute;
             left: 50%;
@@ -85,7 +78,6 @@
             border-radius: 50%;
         }
 
-        /* User Dropdown */
         .navbar-nav .dropdown-toggle {
             color: #fff !important;
             font-weight: 500;
@@ -117,7 +109,6 @@
             color: #fff;
         }
 
-        /* Responsive */
         @media (max-width: 992px) {
             .navbar-nav-center {
                 position: static;
@@ -129,7 +120,6 @@
             }
         }
 
-        /* Main content spacing */
         main.py-4 {
             padding-top: 0 !important;
         }
@@ -138,43 +128,72 @@
 <body>
     <div id="app">
         @auth
-        <!-- Navbar hanya muncul kalau user login -->
         <nav class="navbar navbar-expand-md navbar-dark shadow-sm">
             <div class="container position-relative">
-
-                <!-- Brand: Logo + Teks -->
                 <a class="navbar-brand" href="{{ route('dashboard') }}">
                     <img src="{{ asset('images/logo.png') }}" alt="Logo">
                     Sistem Manajemen Gaji
                 </a>
 
-                <!-- Toggle button (mobile) -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                         data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <!-- Navbar links -->
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-
-                    <!-- Tengah -->
                     <ul class="navbar-nav navbar-nav-center mb-2 mb-lg-0">
+
+                        @role('admin')
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('karyawan.*') ? 'active' : '' }}" 
+                                   href="{{ route('karyawan.index') }}">Karyawan</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('rating.*') ? 'active' : '' }}" 
+                                   href="{{ route('rating.index') }}">Rating</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('jabatan.*') ? 'active' : '' }}" 
+                                   href="{{ route('jabatan.index') }}">Jabatan</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('gaji.*') ? 'active' : '' }}" 
+                                   href="{{ route('gaji.index') }}">Gaji Karyawan</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('users.*') ? 'active' : '' }}" 
+                                   href="{{ route('users.index') }}">User</a>
+                            </li>
+                        @endrole
+
+                        @role(['manager','karyawan'])
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('karyawan.*') ? 'active' : '' }}" 
+                                   href="{{ route('karyawan.index') }}">Karyawan</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('jabatan.*') ? 'active' : '' }}" 
+                                   href="{{ route('jabatan.index') }}">Jabatan</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('rating.*') ? 'active' : '' }}" 
+                                   href="{{ route('rating.index') }}">Rating</a>
+                            </li>
+                             <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('daftar-gaji.*') ? 'active' : '' }}" 
+                                   href="{{ route('daftar-gaji.index') }}">Daftar Gaji</a>
+                            </li>
+                        @endrole
+
+                        @role('manager')
                         <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('karyawan.*') ? 'active' : '' }}" href="{{ route('karyawan.index') }}">Karyawan</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('rating.*') ? 'active' : '' }}" href="{{ route('rating.index') }}">Rating</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('jabatan.*') ? 'active' : '' }}" href="{{ route('jabatan.index') }}">Jabatan</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('gaji.*') ? 'active' : '' }}" href="{{ route('gaji.index') }}">Gaji</a>
-                        </li>
+                                <a class="nav-link {{ request()->routeIs('gaji.*') ? 'active' : '' }}" 
+                                   href="{{ route('gaji.index') }}">Gaji Karyawan</a>
+                            </li>
+                            @endrole
                     </ul>
 
-                    <!-- Kanan -->
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item dropdown">
                             <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#"
@@ -195,7 +214,6 @@
                             </div>
                         </li>
                     </ul>
-
                 </div>
             </div>
         </nav>
@@ -205,9 +223,9 @@
             @yield('content')
         </main>
     </div>
-    <!-- Tombol Scroll to Top -->
-<a href="#" id="scrollTopBtn" class="scroll-top-btn">
-    <img src="{{ asset('images/up-arrow.png') }}" alt="Scroll to Top">
-</a>
+
+    <a href="#" id="scrollTopBtn" class="scroll-top-btn">
+        <img src="{{ asset('images/up-arrow.png') }}" alt="Scroll to Top">
+    </a>
 </body>
 </html>

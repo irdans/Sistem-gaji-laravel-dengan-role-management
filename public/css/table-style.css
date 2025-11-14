@@ -187,3 +187,33 @@ body {
     color: #11998e;
     font-weight: 700;
 }
+
+/* Tombol aksi di tabel gaji */
+.table-modern .btn-sm {
+    padding: 0.35rem 0.6rem;
+    font-size: 0.9rem;
+}
+
+/* Pastikan hanya kolom aksi yang horizontal */
+.table-modern td.aksi-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Lebarkan kolom aksi agar cukup 3 tombol */
+.table-modern td.aksi-buttons,
+.table-modern th.aksi-header {
+    min-width: 180px; /* bisa ubah ke 160-180px kalau butuh lebih lebar */
+    text-align: center;
+}
+
+
+@media (max-width: 992px) {
+    .table-modern td.aksi-buttons {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+

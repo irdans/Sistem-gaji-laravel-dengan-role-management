@@ -11,6 +11,7 @@ class Gaji extends Model
 
     protected $table = 'gaji';
     protected $primaryKey = 'id_gaji';
+    public $timestamps = true;
 
     protected $fillable = [
         'id_karyawan',
@@ -20,11 +21,17 @@ class Gaji extends Model
         'total_lembur',
         'total_bonus',
         'total_tunjangan',
-        'total_pendapatan'
+        'total_pendapatan',
+        'status', 
+        'diserahkan_at',
     ];
 
     protected $dates = [
         'periode'
+    ];
+
+     protected $casts = [
+        'diserahkan_at' => 'datetime',
     ];
 
     // Relationship: Gaji belongs to Karyawan
@@ -37,5 +44,27 @@ class Gaji extends Model
     public function lembur()
     {
         return $this->belongsTo(Lembur::class, 'id_lembur', 'id_lembur');
+    }
+
+     // 👇 HELPER METHODS untuk status
+    public function isSudahDiserahkan()
+    {
+        return $this->status === 'sudah_diserahkan';
+    }
+
+    public function isBelumDiserahkan()
+    {
+        return $this->status === 'belum_diserahkan';
+    }
+
+    // Scope untuk filter
+    public function scopeSudahDiserahkan($query)
+    {
+        return $query->where('status', 'sudah_diserahkan');
+    }
+
+    public function scopeBelumDiserahkan($query)
+    {
+        return $query->where('status', 'belum_diserahkan');
     }
 }

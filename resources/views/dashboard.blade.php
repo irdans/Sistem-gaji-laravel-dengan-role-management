@@ -156,6 +156,7 @@
             </div>
         </div>
 
+        @role('karyawan')
         {{-- Profile Box (Kanan) --}}
         <div class="col-md-6">
             <div class="profile-box">
@@ -184,6 +185,7 @@
             </div>
         </div>
     </div>
+    @endrole
 
     {{-- Table Karyawan --}}
     <div class="card table-card">

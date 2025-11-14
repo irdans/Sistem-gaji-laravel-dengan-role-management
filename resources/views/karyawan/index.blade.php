@@ -19,6 +19,8 @@
 
     {{-- Filter & Add Button --}}
     <div class="filter-card">
+        {{-- Tombol Tambah hanya untuk Admin --}}
+        @role('admin')
         <div class="row mb-3">
             <div class="col-md-12">
                 <a href="{{ route('karyawan.create') }}" class="btn btn-add">
@@ -26,6 +28,7 @@
                 </a>
             </div>
         </div>
+        @endrole
         
         <form method="GET" action="{{ route('karyawan.index') }}" class="row g-3">
             <div class="col-md-4">
@@ -80,7 +83,10 @@
                             <th width="60">Umur</th>
                             <th width="80">Jenkel</th>
                             <th>Status</th>
+                            {{-- Kolom Aksi hanya untuk Admin --}}
+                            @role('admin')
                             <th width="180" class="text-center">Aksi</th>
+                            @endrole
                         </tr>
                     </thead>
                     <tbody>
@@ -89,30 +95,52 @@
                                 <td class="text-center fw-bold text-muted">
                                     {{ $loop->iteration + ($karyawan->currentPage() - 1) * $karyawan->perPage() }}
                                 </td>
-                                <td class="fw-semibold">{{ ucfirst($k->nama) }}</td>
+                                <td class="fw-semibold">
+                                    {{ ucfirst($k->nama) }}
+                                    {{-- Badge jika sudah punya akun user --}}
+                                    @if($k->id_user)
+                                        <span class="badge bg-success ms-2" style="font-size: 0.7rem;" title="Sudah punya akun user">
+                                            <i class="bi bi-person-check"></i>
+                                        </span>
+                                    @endif
+                                </td>
                                 <td>{{ ucfirst($k->jabatan->posisi) }}</td>
                                 <td>{{ $k->rating->rating }} ({{ $k->rating->persentase_bonus * 100 }}%)</td>
-                                <td>{{ $k->divisi }}</td>
+                                <td>
+                                    @if($k->divisi)
+                                        <span class="badge bg-info">{{ $k->divisi }}</span>
+                                    @else
+                                        <span class="badge bg-secondary">-</span>
+                                    @endif
+                                </td>
                                 <td>{{ $k->alamat }}</td>
                                 <td>{{ $k->umur }}</td>
                                 <td>{{ $k->jenkel }}</td>
                                 <td>{{ $k->status }}</td>
+                                
+                                {{-- Tombol Edit & Delete hanya untuk Admin --}}
+                                @role('admin')
                                 <td class="text-center">
-                                    <a href="{{ route('karyawan.edit', $k->id_karyawan) }}" class="btn btn-edit btn-sm me-1">
-                                        <i class="bi bi-pencil me-1"></i>Edit
+                                    <a href="{{ route('karyawan.edit', $k->id_karyawan) }}" 
+                                        class="btn btn-edit btn-sm me-1"
+                                        title="Edit">
+                                        <i class="bi bi-pencil me-1"></i>
                                     </a>
                                     <form action="{{ route('karyawan.destroy', $k->id_karyawan) }}" method="POST" style="display:inline-block">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-delete btn-sm" onclick="return confirm('Yakin hapus data ini?')">
-                                            <i class="bi bi-trash me-1"></i>Hapus
+                                        <button type="submit" class="btn btn-delete btn-sm" 
+                                        onclick="return confirm('Yakin hapus data ini?')"
+                                        title="Hapus">
+                                            <i class="bi bi-trash me-1"></i>
                                         </button>
                                     </form>
                                 </td>
+                                @endrole
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="10" class="text-center py-5">
+                                <td colspan="{{ auth()->user()->hasRole('admin') ? '10' : '9' }}" class="text-center py-5">
                                     <i class="bi bi-inbox text-muted" style="font-size: 3rem;"></i>
                                     <p class="text-muted mt-3 mb-0">Tidak ada data karyawan</p>
                                 </td>
@@ -130,5 +158,13 @@
             @endif
         </div>
     </div>
+
+    {{-- Info untuk Manager & Karyawan --}}
+    @role('manager|karyawan')
+    <div class="alert alert-info mt-3">
+        <i class="bi bi-info-circle me-2"></i>
+        <strong>Informasi:</strong> Anda hanya dapat melihat data karyawan. Untuk menambah/mengedit data, silakan hubungi admin.
+    </div>
+    @endrole
 </div>
 @endsection

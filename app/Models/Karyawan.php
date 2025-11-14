@@ -15,6 +15,7 @@ class Karyawan extends Model
     protected $fillable = [
         'id_jabatan',
         'id_rating',
+        'id_user',
         'nama',
         'divisi',
         'alamat',
@@ -40,4 +41,10 @@ class Karyawan extends Model
     {
         return $this->hasMany(Gaji::class, 'id_karyawan', 'id_karyawan');
     }
+
+   public function karyawan()
+    {
+        return $this->hasOne(Karyawan::class, 'id_user', 'id');
+    }
+
 }
